@@ -35,10 +35,11 @@
         <div class="container">
             <div class="hero-content">
                 <h1>Isaac Mulugeta</h1>
-                <div class="subtitle">Software Engineer • Data & ML Enthusiast</div>
+                <div class="subtitle">Software Developer • Data & ML Enthusiast</div>
                 <p>
-                I'm a Computer Science & Mathematics student at Centre College who enjoys turning ideas into real, usable software.
-                From competitive programming to full-stack apps and data analytics, I love building things that actually help people.
+                I'm a Computer Science & Mathematics student at Centre College (B.S. expected May 2028) and a Software Developer Intern at Avnet,
+                where I work on bot detection and platform performance for Hackster.io. I enjoy turning ideas into real, usable software —
+                from competitive programming to full-stack apps, embedded systems, and machine learning that actually helps people.
                 </p>
 
                 <div class="cta-buttons">
@@ -108,12 +109,37 @@ It was a great test of teamwork, communication, and staying calm while debugging
             <h2 class="section-title">Featured Projects</h2>
                         <div class="project-grid">
                 <div class="project-card">
+                    <div class="project-image">IP</div>
+                    <div class="project-content">
+                        <h3>InternPilot</h3>
+                        <p>A local-first desktop career assistant for the software internship hunt, built with Tauri 2, React 19, TypeScript, and SQLite. InternPilot discovers and ranks internships against your résumé, tracks every application, manages a referral pipeline, prepares you for OAs and interviews, and autofills applications through a companion Chrome/Edge extension — with all of your data stored on your own device.</p>
+                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>How it works:</strong> Job listings are pulled from public feeds and enriched with real descriptions from Greenhouse, Lever, SmartRecruiters, and Ashby, then scored for keyword coverage against your résumé. AI features run on OpenAI with an offline fallback for every one, so the app stays usable without an API key.</p>
+                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>Timeline:</strong> June 2026 - Present • Beta, shipping signed-free installers for Windows, macOS, and Linux</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Tauri 2</span>
+                            <span class="tech-tag">React 19</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Rust</span>
+                            <span class="tech-tag">SQLite</span>
+                            <span class="tech-tag">OpenAI API</span>
+                            <span class="tech-tag">Chrome Extension</span>
+                        </div>
+                        <div class="cta-buttons" style="margin-top: 1rem;">
+                            <a href="https://github.com/Isaac3176/InternPilot/releases/latest" class="btn btn-primary" target="_blank">Download -></a>
+                            <a href="https://github.com/Isaac3176/InternPilot" class="btn btn-secondary" target="_blank">View GitHub -></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
                     <div class="project-image">LI</div>
                     <div class="project-content">
                         <h3>LiftIQ</h3>
-                        <p>Built an end-to-end embedded + mobile system that tracks real-time barbell movement using a 9-DoF IMU (SparkFun ICM-20948) and a Raspberry Pi streaming data to a React Native (Expo) app over WebSockets. The MVP prioritizes low-latency, reliable data capture and on-device processing (no cloud), including live sensor visualization, start/stop workout sessions, and signal-processing-based rep counting.</p>
+                        <p>An end-to-end barbell motion-analytics system built on a 9-DoF IMU (SparkFun ICM-20948), a Raspberry Pi, and a Python WebSocket backend that streams 100-200 Hz sensor data to a React Native (Expo) client at sub-100 ms latency. Everything runs on-device — no cloud, no cameras.</p>
+                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>Impact:</strong> Calibration, orientation-estimation, filtering, and feature-extraction pipelines reach roughly 90% rep-detection accuracy across multiple lift types, delivering real-time training feedback on under $100 of hardware instead of commercial motion-capture equipment.</p>
                         <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>Timeline:</strong> Dec 2025 - Present</p>
                         <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
                             <span class="tech-tag">Raspberry Pi</span>
                             <span class="tech-tag">IMU</span>
                             <span class="tech-tag">React Native</span>
@@ -224,15 +250,43 @@ The goal was simple: reduce waste while building community around fashion.
             <h2 class="section-title">Experience</h2>
             <div class="timeline">
                 <div class="timeline-item">
+                    <div class="timeline-icon">🛡️</div>
+                    <div class="timeline-content">
+                        <h3>Software Developer Intern</h3>
+                        <span class="company">Avnet - Lexington, KY</span>
+                        <span class="date">May 2026 - Present</span>
+                        <ul>
+                            <li>Cut production failures on Hackster.io from roughly twice per week to near zero and average response time from 6.1s to 1.7s by mining 54M+ Cloudflare edge and Heroku requests to isolate bot-driven timeout patterns</li>
+                            <li>Built Python and SQL feature pipelines and trained a custom XGBoost classifier on request-rate, session-entropy, path-diversity, and ASN-reputation signals, replacing hand-tuned rules in production at 98% precision and recall</li>
+                            <li>Shipped a PostgreSQL- and Redis-backed security-analytics platform that surfaces failing endpoints and bot classifications and applies Cloudflare mitigations in place, cutting incident triage from 3-4 hours to minutes</li>
+                            <li>Replatforming a 5-year-old Rails 5 monolith to Next.js with a TypeScript/TSX frontend for a community of 2.3M+ members, retiring 35K lines of legacy code to date</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">🧩</div>
+                    <div class="timeline-content">
+                        <h3>Software Engineering Intern</h3>
+                        <span class="company">PozzlePiece - Remote</span>
+                        <span class="date">Feb 2026 - May 2026</span>
+                        <ul>
+                            <li>Built full-stack features for an AI-powered relationship platform, wiring React and TypeScript interfaces to backend APIs and personalization data workflows</li>
+                            <li>Prototyped privacy-focused AR/VR and real-time interaction features as reusable components backed by maintainable services</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
                     <div class="timeline-icon">💻</div>
                     <div class="timeline-content">
                         <h3>Software Engineering Intern</h3>
-                        <span class="company">Lillup - San Francisco</span>
-                        <span class="date">Nov 2025 - Present</span>
+                        <span class="company">Lillup - San Francisco, CA</span>
+                        <span class="date">Nov 2025 - Feb 2026</span>
                         <ul>
-                            <li>Getting hands-on experience with blockchain concepts and modern app development</li>
-                            <li>Working across the stack to support new features and improve existing ones</li>
-                            <li>Learning best practices around security, scalability, and real-world product development</li>
+                            <li>Introduced a tethered, cloud-free desktop-mobile architecture for a privacy-first AI platform, reducing backend infrastructure cost by roughly 40%</li>
+                            <li>Implemented WebRTC peer-to-peer transport and client-side storage for secure data transfer with no persistent cloud storage</li>
+                            <li>Built the signaling and NAT-traversal path (STUN/ICE) that establishes desktop-mobile sessions across networks, with reconnect and state-recovery handling for dropped links</li>
                         </ul>
                     </div>
                 </div>
@@ -240,13 +294,13 @@ The goal was simple: reduce waste while building community around fashion.
                 <div class="timeline-item">
                     <div class="timeline-icon">⚾</div>
                     <div class="timeline-content">
-                        <h3>Sport Analytics Researcher</h3>
-                        <span class="company">Centre College Baseball</span>
+                        <h3>Sports Analytics Intern</h3>
+                        <span class="company">Centre College Baseball - Danville, KY</span>
                         <span class="date">May 2025 - Oct 2025</span>
                         <ul>
-                            <li>Used machine learning to analyze thousands of plate appearances and swing outcomes</li>
-                            <li>Built interactive dashboards in R Shiny that coaches actually relied on</li>
-                            <li>Helped translate data insights into on-field decisions that contributed to championships</li>
+                            <li>Trained k-nearest neighbors and multinomial logistic regression models on 5,000+ plate appearances and 2,000+ swing outcomes to project batter matchups and likely swing outcomes</li>
+                            <li>Shipped R Shiny dashboards with wOBA/xwOBA analysis, strike-zone maps, and batter-opportunity views used for scouting and in-game decisions</li>
+                            <li>Coaching staff relied on the dashboards through the program's 2026 SAA championship season</li>
                         </ul>
                     </div>
                 </div>
@@ -279,6 +333,20 @@ The goal was simple: reduce waste while building community around fashion.
                         </ul>
                     </div>
                 </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">🎓</div>
+                    <div class="timeline-content">
+                        <h3>B.S. in Computer Science and Mathematics</h3>
+                        <span class="company">Centre College - Danville, KY</span>
+                        <span class="date">Expected May 2028 • GPA 3.5/4.0</span>
+                        <ul>
+                            <li>Coursework: Data Structures and Algorithms, Systems Programming, Database Systems, Artificial Intelligence, Web Development, Linear Algebra, Numerical Methods</li>
+                            <li>Founders Scholar</li>
+                            <li>ICPC Mid-Central USA Regional competitor</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -290,62 +358,61 @@ The goal was simple: reduce waste while building community around fashion.
                 <div class="skill-category">
                     <h3>Languages</h3>
                     <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
                         <span class="skill-tag">Java</span>
                         <span class="skill-tag">JavaScript</span>
                         <span class="skill-tag">TypeScript</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">R</span>
-                        <span class="skill-tag">Scala</span>
                         <span class="skill-tag">C</span>
                         <span class="skill-tag">C#</span>
+                        <span class="skill-tag">Go</span>
                         <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">R</span>
+                        <span class="skill-tag">Bash</span>
                     </div>
                 </div>
 
                 <div class="skill-category">
-                    <h3>Frontend</h3>
+                    <h3>Frameworks & APIs</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">React</span>
+                        <span class="skill-tag">React Native</span>
                         <span class="skill-tag">Next.js</span>
-                        <span class="skill-tag">HTML</span>
-                        <span class="skill-tag">CSS</span>
-                        <span class="skill-tag">Bootstrap</span>
-                        <span class="skill-tag">R Shiny</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Backend & Database</h3>
-                    <div class="skill-tags">
                         <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">DynamoDB</span>
-                        <span class="skill-tag">AWS</span>
-                        <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">RESTful APIs</span>
+                        <span class="skill-tag">Express</span>
+                        <span class="skill-tag">FastAPI</span>
+                        <span class="skill-tag">Tauri</span>
+                        <span class="skill-tag">REST</span>
+                        <span class="skill-tag">WebSockets</span>
+                        <span class="skill-tag">WebRTC</span>
                     </div>
                 </div>
 
                 <div class="skill-category">
-                    <h3>Tools & Technologies</h3>
+                    <h3>Data & Machine Learning</h3>
                     <div class="skill-tags">
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">Redis</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">pandas</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">scikit-learn</span>
+                        <span class="skill-tag">XGBoost</span>
+                        <span class="skill-tag">R Shiny</span>
+                        <span class="skill-tag">Matplotlib</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Infrastructure & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Linux/Unix</span>
                         <span class="skill-tag">Git</span>
-                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">CI/CD</span>
+                        <span class="skill-tag">Cloudflare</span>
+                        <span class="skill-tag">Heroku</span>
+                        <span class="skill-tag">AWS</span>
                         <span class="skill-tag">Jest</span>
-                        <span class="skill-tag">Go</span>
-                        <span class="skill-tag">Bash/Linux</span>
-                        <span class="skill-tag">Agile</span>
-                        <span class="skill-tag">MATLAB</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Machine Learning & Data Science</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">K-NN</span>
-                        <span class="skill-tag">Logistic Regression</span>
-                        <span class="skill-tag">Data Analysis</span>
-                        <span class="skill-tag">Statistical Modeling</span>
-                        <span class="skill-tag">OpenAI API</span>
                     </div>
                 </div>
             </div>
@@ -365,6 +432,9 @@ Whether you're hiring, collaborating, or just want to say hi — feel free to re
                     <a href="https://www.linkedin.com/in/isaac-mulugeta/" target="_blank" class="contact-link">
                         💼 LinkedIn
                     </a>
+                    <a href="https://github.com/Isaac3176" target="_blank" class="contact-link">
+                        🐙 GitHub
+                    </a>
                     <a href="tel:+12025783638" class="contact-link">
                         📱 (202) 578-3638
                     </a>
@@ -374,7 +444,7 @@ Whether you're hiring, collaborating, or just want to say hi — feel free to re
     </section>
 
     <footer>
-        <p>&copy; 2025 Isaac Mulugeta. Designed to showcase innovation and impact.</p>
+        <p>&copy; 2026 Isaac Mulugeta. Designed to showcase innovation and impact.</p>
     </footer>
 
     <!-- Lightbox -->
