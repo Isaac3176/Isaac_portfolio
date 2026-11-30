@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages has no SPA rewrites. Send /<base>/h/0001?a=call to
+      // /<base>/?p=/h/0001&a=call; index.html restores the real path.
+      (function () {
+        var base = "/Isaac_portfolio";
+        var l = window.location;
+        var path = l.pathname.indexOf(base) === 0 ? l.pathname.slice(base.length) : l.pathname;
+        l.replace(base + "/?p=" + encodeURIComponent(path) + (l.search ? "&" + l.search.slice(1) : "") + l.hash);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,21 @@
+/* Design tokens — copied literally from BUILD.md §4. Do not edit values here
+   without changing the spec. */
+:root {
+  --ground:      #0E1621;   /* page */
+  --panel:       #131F2B;   /* cards, rails */
+  --line:        #22303F;   /* borders */
+  --felt:        #14382F;   /* table only */
+  --felt-line:   #1F5546;
+  --ivory:       #F4F1E8;   /* playing cards */
+  --ink:         #1A1A18;   /* black suits */
+  --suit-red:    #B5403A;   /* muted, never #FF0000 */
+  --text:        #E8E6DF;
+  --text-dim:    #A6B3C0;
+  --text-mute:   #76848F;
+  --accent:      #D9A441;   /* gold — actions, highlights */
+  --positive:    #5FA98C;   /* +EV, calibration bars */
+  --negative:    #E8A9A2;
+
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}

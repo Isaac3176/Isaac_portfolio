@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Isaac Mulugeta — Hand History</title>
+    <meta name="description" content="Play one poker river decision against Isaac Mulugeta's bot, then see what it thought you had." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!-- GitHub Pages SPA fallback: 404.html stashes the path in ?p=, this restores it. -->
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var p = q.get("p");
+        if (p !== null) {
+          q.delete("p");
+          var rest = q.toString();
+          history.replaceState(null, "", "%BASE_URL%".replace(/\/$/, "") + p + (rest ? "?" + rest : "") + location.hash);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
