@@ -4,7 +4,7 @@ const LINKS = [
   { label: "Résumé", url: href("/resume.pdf") },
   { label: "GitHub", url: "https://github.com/Isaac3176" },
   { label: "LinkedIn", url: "https://www.linkedin.com/in/isaac-mulugeta/" },
-  { label: "Email", url: "mailto:isaactesfalidet6@gmail.com" },
+  { label: "Email", url: "mailto:isaac.mulugeta.t@gmail.com" },
 ];
 
 export function TopBar() {
