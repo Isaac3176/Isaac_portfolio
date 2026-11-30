@@ -1,0 +1,62 @@
+{
+  "version": "river_v1",
+  "source": "hand-authored",
+  "source_note": "Written by hand as an approximation of equilibrium play for this one spot. It is not solver output. Every number the site shows is computed from this file by the engine.",
+  "node": "Heads-up. Bot raised preflop and bet the flop; both players checked the turn; bot acts first on the river.",
+  "hero": {
+    "start": {
+      "action_index": 1,
+      "label": "You called the preflop raise",
+      "note": "Most premium hands would have re-raised, so they start thin.",
+      "range": {
+        "22-JJ": 1.0, "QQ": 0.5, "KK+": 0.15,
+        "A2s-A9s": 0.7, "ATs-AJs": 1.0, "AQs": 0.6, "AKs": 0.3,
+        "ATo-AJo": 0.7, "AQo": 0.6, "AKo": 0.25,
+        "K9s-KQs": 1.0, "KTo-KQo": 0.8,
+        "Q9s-QJs": 1.0, "QTo-QJo": 0.7,
+        "J9s-JTs": 1.0, "JTo": 0.6,
+        "T8s-T9s": 1.0, "97s-98s": 1.0, "86s-87s": 1.0, "75s-76s": 1.0,
+        "65s": 1.0, "54s": 1.0
+      }
+    },
+    "steps": [
+      {
+        "action_index": 3,
+        "street": "flop",
+        "label": "You called the flop bet",
+        "keep": "pair_or_straight_draw",
+        "factor_else": 0.25,
+        "note": "Folded out most hands with nothing. Kept pairs and straight draws."
+      },
+      {
+        "action_index": 5,
+        "street": "turn",
+        "label": "You checked back the turn",
+        "keep": "below_two_pair",
+        "factor_else": 0.3,
+        "note": "Two pair and sets usually bet here, so checking makes them less likely."
+      }
+    ]
+  },
+  "bot": {
+    "preflop_range": {
+      "22+": 1.0, "A2s+": 1.0, "A8o+": 1.0,
+      "K8s+": 1.0, "KTo+": 1.0, "Q9s+": 1.0, "QTo+": 1.0,
+      "J9s+": 1.0, "JTo": 1.0, "T8s+": 1.0, "97s+": 1.0,
+      "86s+": 1.0, "75s+": 1.0, "64s+": 1.0, "53s+": 1.0, "43s": 1.0
+    },
+    "steps": [
+      { "street": "flop", "action": "bet", "by_category": { "strong": 0.9, "pair": 0.75, "draw": 0.8, "air": 0.55 } },
+      { "street": "turn", "action": "check", "by_category": { "strong": 0.4, "pair": 0.7, "draw": 0.55, "air": 0.6 } }
+    ],
+    "river": {
+      "value_pair_min": 13,
+      "faced_action": "bet_50",
+      "strategy": {
+        "value":    { "bet_50": 0.7, "bet_120": 0.2, "check": 0.1 },
+        "showdown": { "check": 1.0 },
+        "air":      { "bet_50": 0.3, "check": 0.7 }
+      }
+    }
+  }
+}

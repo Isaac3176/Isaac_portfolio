@@ -62,6 +62,9 @@ export function Result({ hand, choice }: Props) {
         bet here.
       </p>
       <div className="result-actions">
+        <a className="btn btn--primary" href="#inspector">
+          See what the bot thought you had
+        </a>
         <button type="button" className="btn btn--ghost" onClick={copyLink}>
           {copied ? "Link copied" : "Copy link to this replay"}
         </button>

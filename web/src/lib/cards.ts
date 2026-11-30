@@ -32,3 +32,12 @@ export function cardText(code: string): string {
   const v = cardView(code);
   return v.rank + v.glyph;
 }
+
+const ORDER = "23456789TJQKA";
+
+/** Two hole cards -> range class key, e.g. ["Qs","Qh"] -> "QQ", ["Ah","Kh"] -> "AKs". */
+export function classKey(cards: string[]): string {
+  const [a, b] = [...cards].sort((x, y) => ORDER.indexOf(y[0]) - ORDER.indexOf(x[0]));
+  if (a[0] === b[0]) return a[0] + b[0];
+  return a[0] + b[0] + (a[1] === b[1] ? "s" : "o");
+}

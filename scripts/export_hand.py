@@ -7,6 +7,7 @@ Writes:
     web/src/data/hand<id>.json           the §3.1 fixture, `bot` block computed
     web/src/data/ev_golden.json          engine EV at every slider step (0-60%)
     web/public/policies/<version>.json   the policy itself, so visitors can read it
+    web/src/data/policies/<version>.json the same file, bundled so the page can name its source
 """
 
 from __future__ import annotations
@@ -47,6 +48,7 @@ def outputs(hand_id: str) -> dict[Path, str]:
         ROOT / "web" / "src" / "data" / f"hand{hand_id}.json": render(fixture),
         ROOT / "web" / "src" / "data" / "ev_golden.json": render(golden),
         ROOT / "web" / "public" / "policies" / f"{policy.version}.json": policy_src,
+        ROOT / "web" / "src" / "data" / "policies" / f"{policy.version}.json": policy_src,
     }
 
 
