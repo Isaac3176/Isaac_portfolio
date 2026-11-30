@@ -1,0 +1,19 @@
+{
+  "hand_id": "0001",
+  "policy_version": "river_v1",
+  "street": "river",
+  "board": ["Jc", "8d", "4s", "2h", "Kc"],
+  "hero": ["Qs", "Qh"],
+  "effective_stack": 280,
+  "pot_before_bet": 100,
+  "bet": 50,
+  "history": [
+    { "street": "preflop", "actor": "bot", "action": "raise", "amount": 20 },
+    { "street": "preflop", "actor": "hero", "action": "call", "amount": 20 },
+    { "street": "flop", "actor": "bot", "action": "bet", "amount": 30 },
+    { "street": "flop", "actor": "hero", "action": "call", "amount": 30 },
+    { "street": "turn", "actor": "bot", "action": "check" },
+    { "street": "turn", "actor": "hero", "action": "check" },
+    { "street": "river", "actor": "bot", "action": "bet", "amount": 50 }
+  ]
+}
