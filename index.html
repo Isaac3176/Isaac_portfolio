@@ -3,555 +3,300 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Isaac Mulugeta | Software Engineer</title>
+    <title>Isaac Mulugeta — Software Engineer</title>
+    <meta name="description" content="Isaac Mulugeta — CS & Math at Centre College, Software Developer Intern at Avnet. Building ML, full-stack, and embedded systems.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <nav id="navbar">
-        <div class="container">
-            <div class="logo">IM</div>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#achievements">Achievements</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
 
-    <!-- Landing Screen -->
-    <section class="landing">
-        <div class="landing-content">
-            <h1 class="duck">🦆</h1>
-            <p class="tagline">One second.</p>
+    <a class="skip" href="#content">Skip to content</a>
 
+    <div class="layout">
+        <!-- ============ LEFT: sticky identity ============ -->
+        <header class="side">
+            <div>
+                <p class="mono kicker"><span class="pulse"></span> Now @ Avnet · Hackster.io</p>
+                <h1 class="name" data-scramble>Isaac Mulugeta</h1>
+                <h2 class="role">Software Engineer <span class="dim">/</span> ML &amp; Systems</h2>
+                <p class="lede">I build software that holds up in production — from bot-detection models serving millions of requests to sensor pipelines running on $100 of hardware.</p>
 
-        </div>
-        <div class="scroll-indicator">↓</div>
-    </section>
-
-    <section class="hero" id="about">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Isaac Mulugeta</h1>
-                <div class="subtitle">Software Developer • Data & ML Enthusiast</div>
-                <p>
-                I'm a Computer Science & Mathematics student at Centre College (B.S. expected May 2028) and a Software Developer Intern at Avnet,
-                where I work on bot detection and platform performance for Hackster.io. I enjoy turning ideas into real, usable software —
-                from competitive programming to full-stack apps, embedded systems, and machine learning that actually helps people.
-                </p>
-
-                <div class="cta-buttons">
-                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                    <a href="https://www.linkedin.com/in/isaac-mulugeta/" class="btn btn-secondary" target="_blank">View LinkedIn →</a>
-                </div>
-
-
+                <nav class="toc" aria-label="Sections">
+                    <ul>
+                        <li><a href="#about" class="active"><span class="tick"></span><span class="label">About</span></a></li>
+                        <li><a href="#experience"><span class="tick"></span><span class="label">Experience</span></a></li>
+                        <li><a href="#projects"><span class="tick"></span><span class="label">Projects</span></a></li>
+                        <li><a href="#achievements"><span class="tick"></span><span class="label">Achievements</span></a></li>
+                        <li><a href="#skills"><span class="tick"></span><span class="label">Stack</span></a></li>
+                    </ul>
+                </nav>
             </div>
-        </div>
-    </section>
 
-    <section class="achievements" id="achievements">
-        <div class="container">
-            <h2 class="section-title">Key Achievements</h2>
-            <div class="achievement-grid">
-                <div class="achievement-card">
-                    <div class="achievement-icon">🏆</div>
-                    <h3>ICPC Regional 3rd Place</h3>
-                    <p>My team and I earned 3rd place at the ICPC Regional Programming Contest, solving challenging algorithmic problems under tight time pressure.
-It was a great test of teamwork, communication, and staying calm while debugging at speed.</p>
-                    <div class="achievement-meta">November 2024 • Team Competition</div>
-                    <img 
-                    src="images/icpc.jpg" 
-                    alt="Analytics dashboard showing performance metrics" 
-                    class="achievement-image"
-                    />
-                    <img 
-                    src="images/icpc2.jpg" 
-                    alt="ICPC competition certificate" 
-                    class="achievement-image lightbox-trigger"
-                    data-lightbox="images/icpc2.jpg"
-                    />
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-icon">⚾</div>
-                    <h3>MLB Analytics Presentation</h3>
-                    <p>Presented cutting-edge baseball analytics research at Carnegie Mellon University to MLB analytics professionals. Showcased machine learning models analyzing 5,000+ plate appearances and demonstrated interactive dashboards that helped our team win back-to-back conference championships.</p>
-                    <div class="achievement-meta">2025 • Carnegie Mellon University</div>
-                    <img 
-                    src="images/cmu.jpg" 
-                    alt="Analytics dashboard showing performance metrics" 
-                    class="achievement-image"
-                    />
-                </div>
-
-                <div class="achievement-card">
-                    <div class="achievement-icon">📊</div>
-                    <h3>Sport Analytics Research Impact</h3>
-                    <p>Built comprehensive analytics platform using R and Shiny that provided real-time insights for coaching decisions. Applied advanced ML techniques including K-NN and multinomial logistic regression, improving forecasting accuracy by 15%.</p>
-                    <div class="achievement-meta">May 2025 - Oct 2025</div>
-                    <img 
-                    src="images/screen.png" 
-                    alt="Analytics dashboard showing performance metrics" 
-                    class="achievement-image"
-                    />
-                </div>
-
-
+            <div class="side-foot">
+                <ul class="socials">
+                    <li><a href="https://github.com/Isaac3176" target="_blank" rel="noopener" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+                    </a></li>
+                    <li><a href="https://www.linkedin.com/in/isaac-mulugeta/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>
+                    </a></li>
+                    <li><a href="mailto:isaactesfalidet6@gmail.com" aria-label="Email">
+                        <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>
+                    </a></li>
+                </ul>
+                <button class="kbd-hint mono" id="openPalette" type="button">
+                    <kbd>Ctrl</kbd><kbd>K</kbd> <span>command menu</span>
+                </button>
             </div>
-        </div>
-    </section>
+        </header>
 
-    <section class="projects" id="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-                        <div class="project-grid">
-                <div class="project-card">
-                    <div class="project-image">IP</div>
-                    <div class="project-content">
-                        <h3>InternPilot</h3>
-                        <p>A local-first desktop career assistant for the software internship hunt, built with Tauri 2, React 19, TypeScript, and SQLite. InternPilot discovers and ranks internships against your résumé, tracks every application, manages a referral pipeline, prepares you for OAs and interviews, and autofills applications through a companion Chrome/Edge extension — with all of your data stored on your own device.</p>
-                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>How it works:</strong> Job listings are pulled from public feeds and enriched with real descriptions from Greenhouse, Lever, SmartRecruiters, and Ashby, then scored for keyword coverage against your résumé. AI features run on OpenAI with an offline fallback for every one, so the app stays usable without an API key.</p>
-                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>Timeline:</strong> June 2026 - Present • Beta, shipping signed-free installers for Windows, macOS, and Linux</p>
-                        <div class="tech-stack">
-                            <span class="tech-tag">Tauri 2</span>
-                            <span class="tech-tag">React 19</span>
-                            <span class="tech-tag">TypeScript</span>
-                            <span class="tech-tag">Rust</span>
-                            <span class="tech-tag">SQLite</span>
-                            <span class="tech-tag">OpenAI API</span>
-                            <span class="tech-tag">Chrome Extension</span>
+        <!-- ============ RIGHT: scrolling content ============ -->
+        <main id="content" class="main">
+
+            <section id="about" class="block" aria-label="About">
+                <h3 class="block-title mono"><span>01</span> About</h3>
+                <p>I'm a <strong>Computer Science &amp; Mathematics</strong> student at Centre College (B.S. May 2028) and a <strong>Software Developer Intern at Avnet</strong>, where I work on bot detection and platform performance for <a class="ilink" href="https://www.hackster.io" target="_blank" rel="noopener">Hackster.io</a> — a community of 2.3M+ engineers.</p>
+                <p>Lately I've been mining 54M+ edge requests to catch bots, training XGBoost classifiers that replaced hand-tuned rules in production, and replatforming a Rails monolith to Next.js. On the side I build things like a local-first internship copilot and a barbell motion tracker on a Raspberry Pi.</p>
+                <p>Before that: ICPC regional podium, presenting baseball ML research to MLB analysts at Carnegie Mellon, and shipping peer-to-peer WebRTC infrastructure for a privacy-first AI startup.</p>
+
+                <dl class="stats">
+                    <div><dt class="mono">avg response</dt><dd><span data-count="6.1" data-to="1.7" data-dec="1">6.1</span>s</dd><small>down from 6.1s</small></div>
+                    <div><dt class="mono">classifier P/R</dt><dd><span data-count="0" data-to="98">0</span>%</dd><small>bot detection, prod</small></div>
+                    <div><dt class="mono">requests mined</dt><dd><span data-count="0" data-to="54">0</span>M+</dd><small>Cloudflare + Heroku</small></div>
+                    <div><dt class="mono">ICPC regional</dt><dd>3rd</dd><small>Mid-Central USA</small></div>
+                </dl>
+            </section>
+
+            <section id="experience" class="block" aria-label="Experience">
+                <h3 class="block-title mono"><span>02</span> Experience</h3>
+                <ol class="cards">
+                    <li class="card">
+                        <div class="card-date mono">May 2026 — Now</div>
+                        <div class="card-body">
+                            <h4>Software Developer Intern · <span class="accent">Avnet</span></h4>
+                            <p class="meta">Lexington, KY · Hackster.io</p>
+                            <ul class="bullets">
+                                <li>Cut production failures from ~2×/week to near zero and avg response time from 6.1s → 1.7s by mining 54M+ Cloudflare edge and Heroku requests to isolate bot-driven timeouts.</li>
+                                <li>Built Python/SQL feature pipelines and a custom XGBoost classifier (request rate, session entropy, path diversity, ASN reputation) that replaced hand-tuned rules in production at 98% precision &amp; recall.</li>
+                                <li>Shipped a PostgreSQL + Redis security-analytics platform that surfaces failing endpoints and applies Cloudflare mitigations in place — triage went from 3–4 hours to minutes.</li>
+                                <li>Replatforming a 5-year-old Rails 5 monolith to Next.js + TypeScript; 35K lines of legacy code retired so far.</li>
+                            </ul>
+                            <ul class="chips"><li>Python</li><li>XGBoost</li><li>PostgreSQL</li><li>Redis</li><li>Cloudflare</li><li>Next.js</li></ul>
                         </div>
-                        <div class="cta-buttons" style="margin-top: 1rem;">
-                            <a href="https://github.com/Isaac3176/InternPilot/releases/latest" class="btn btn-primary" target="_blank">Download -></a>
-                            <a href="https://github.com/Isaac3176/InternPilot" class="btn btn-secondary" target="_blank">View GitHub -></a>
+                    </li>
+                    <li class="card">
+                        <div class="card-date mono">Feb — May 2026</div>
+                        <div class="card-body">
+                            <h4>Software Engineering Intern · <span class="accent">PozzlePiece</span></h4>
+                            <p class="meta">Remote</p>
+                            <ul class="bullets">
+                                <li>Built full-stack features for an AI-powered relationship platform, wiring React/TypeScript UIs to backend APIs and personalization data workflows.</li>
+                                <li>Prototyped privacy-focused AR/VR and real-time interaction features as reusable components backed by maintainable services.</li>
+                            </ul>
+                            <ul class="chips"><li>React</li><li>TypeScript</li><li>AR/VR</li></ul>
                         </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">LI</div>
-                    <div class="project-content">
-                        <h3>LiftIQ</h3>
-                        <p>An end-to-end barbell motion-analytics system built on a 9-DoF IMU (SparkFun ICM-20948), a Raspberry Pi, and a Python WebSocket backend that streams 100-200 Hz sensor data to a React Native (Expo) client at sub-100 ms latency. Everything runs on-device — no cloud, no cameras.</p>
-                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>Impact:</strong> Calibration, orientation-estimation, filtering, and feature-extraction pipelines reach roughly 90% rep-detection accuracy across multiple lift types, delivering real-time training feedback on under $100 of hardware instead of commercial motion-capture equipment.</p>
-                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>Timeline:</strong> Dec 2025 - Present</p>
-                        <div class="tech-stack">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Raspberry Pi</span>
-                            <span class="tech-tag">IMU</span>
-                            <span class="tech-tag">React Native</span>
-                            <span class="tech-tag">WebSockets</span>
+                    </li>
+                    <li class="card">
+                        <div class="card-date mono">Nov 2025 — Feb 2026</div>
+                        <div class="card-body">
+                            <h4>Software Engineering Intern · <span class="accent">Lillup</span></h4>
+                            <p class="meta">San Francisco, CA</p>
+                            <ul class="bullets">
+                                <li>Introduced a tethered, cloud-free desktop↔mobile architecture for a privacy-first AI platform, cutting backend infra cost ~40%.</li>
+                                <li>Implemented WebRTC peer-to-peer transport and client-side storage — secure transfer with no persistent cloud storage.</li>
+                                <li>Built the signaling and NAT-traversal path (STUN/ICE) with reconnect and state recovery for dropped links.</li>
+                            </ul>
+                            <ul class="chips"><li>WebRTC</li><li>STUN/ICE</li><li>TypeScript</li></ul>
                         </div>
-                        <div class="cta-buttons" style="margin-top: 1rem;">
-                            <a href="https://github.com/Isaac3176/LiftIQ" class="btn btn-primary" target="_blank">View GitHub -></a>
+                    </li>
+                    <li class="card">
+                        <div class="card-date mono">May — Oct 2025</div>
+                        <div class="card-body">
+                            <h4>Sports Analytics Intern · <span class="accent">Centre College Baseball</span></h4>
+                            <p class="meta">Danville, KY</p>
+                            <ul class="bullets">
+                                <li>Trained k-NN and multinomial logistic regression models on 5,000+ plate appearances and 2,000+ swing outcomes to project batter matchups.</li>
+                                <li>Shipped R Shiny dashboards (wOBA/xwOBA, strike-zone maps, batter-opportunity views) used for scouting and in-game decisions through the 2026 SAA championship season.</li>
+                            </ul>
+                            <ul class="chips"><li>R</li><li>Shiny</li><li>k-NN</li><li>Logistic Regression</li></ul>
                         </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">DF</div>
-                    <div class="project-content">
-                        <h3>DormFix</h3>
-                        <p>DormFix - AI-Powered Campus Maintenance Triage. Built for the Gemini 3 Global Hackathon (Google DeepMind x Devpost), DormFix is a full-stack application that improves how college dorm maintenance requests are submitted, reviewed, and prioritized. Students submit issues in plain language while the system highlights urgency, summarizes the problem, and provides context so staff can make faster decisions and resolve critical issues first. Designed for practical usability, clear information flow, and operational efficiency while scaling with increased usage.</p>
-                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>Timeline:</strong> Dec 2025 - Feb 2026</p>
-                        <div class="tech-stack">
-                            <span class="tech-tag">Full-Stack</span>
-                            <span class="tech-tag">AI Triage</span>
-                            <span class="tech-tag">Hackathon</span>
+                    </li>
+                    <li class="card">
+                        <div class="card-date mono">Feb — May 2025</div>
+                        <div class="card-body">
+                            <h4>Computer Science Researcher · <span class="accent">Centre College</span></h4>
+                            <ul class="bullets">
+                                <li>Led frontend development in React, Next.js, and TypeScript with a focus on accessibility, performance, and clean UI.</li>
+                            </ul>
+                            <ul class="chips"><li>React</li><li>Next.js</li><li>a11y</li></ul>
                         </div>
-                        <div class="cta-buttons" style="margin-top: 1rem;">
-                            <a href="https://youtube.com/shorts/vQTyi4QuUeg" class="btn btn-primary" target="_blank">Watch Demo -></a>
-                            <a href="https://github.com/robert-nguyenn/dorm-fix" class="btn btn-secondary" target="_blank">View GitHub -></a>
+                    </li>
+                    <li class="card">
+                        <div class="card-date mono">Jul — Sep 2023</div>
+                        <div class="card-body">
+                            <h4>Full-Stack Developer Intern · <span class="accent">Lersha</span></h4>
+                            <p class="meta">Agri-Tech · Addis Ababa, Ethiopia</p>
+                            <ul class="bullets">
+                                <li>Analyzed nationwide farmer data in Python and R, driving a 15% efficiency increase.</li>
+                                <li>Built a responsive site in React/Node/TypeScript with Jest + React Testing Library coverage, informed by nationwide farmer feedback.</li>
+                            </ul>
+                            <ul class="chips"><li>Python</li><li>R</li><li>React</li><li>Jest</li></ul>
                         </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">FP</div>
-                    <div class="project-content">
-                        <h3>FitPlate</h3>
-                        <p>
-FitPlate is a full-stack nutrition and meal-planning app designed to make eating well easier.
-It uses AI to generate personalized meal plans based on goals, preferences, and dietary needs - without overwhelming users.
-</p>
-
-<p style="margin-top: 1rem; font-size: 0.95rem;">
-<strong>Why it matters:</strong> Users onboard faster, stay consistent with their nutrition, and get recommendations that actually fit their lifestyle.
-</p>
-
-                        <div class="tech-stack">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">DynamoDB</span>
-                            <span class="tech-tag">OpenAI API</span>
-                            <span class="tech-tag">RESTful API</span>
+                    </li>
+                    <li class="card">
+                        <div class="card-date mono">→ May 2028</div>
+                        <div class="card-body">
+                            <h4>B.S. Computer Science &amp; Mathematics · <span class="accent">Centre College</span></h4>
+                            <p class="meta">Founders Scholar · GPA 3.5</p>
+                            <ul class="bullets">
+                                <li>DS&amp;A, Systems Programming, Database Systems, AI, Web Dev, Linear Algebra, Numerical Methods.</li>
+                            </ul>
                         </div>
-                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>Impact:</strong> Delivers personalized meal plans that adapt to users' caloric needs, dietary restrictions, and fitness goals with seamless cross-device synchronization.</p>
-                        <div class="cta-buttons" style="margin-top: 1rem;">
-                            <a href="https://isaac3176.github.io/" class="btn btn-primary" target="_blank">Visit Site -></a>
-                            <a href="https://github.com/Isaac3176/isaac3176.github.io" class="btn btn-secondary" target="_blank">View GitHub -></a>
+                    </li>
+                </ol>
+                <a class="arrow-link" href="https://www.linkedin.com/in/isaac-mulugeta/" target="_blank" rel="noopener">Full history on LinkedIn <span>↗</span></a>
+            </section>
+
+            <section id="projects" class="block" aria-label="Projects">
+                <h3 class="block-title mono"><span>03</span> Projects</h3>
+                <ol class="cards">
+                    <li class="card project">
+                        <div class="thumb" style="--h:150"><span>IP</span></div>
+                        <div class="card-body">
+                            <h4><a class="stretch" href="https://github.com/Isaac3176/InternPilot" target="_blank" rel="noopener">InternPilot <span class="arr">↗</span></a></h4>
+                            <p>A local-first desktop copilot for the internship hunt. Discovers and ranks roles against your résumé, tracks applications and referrals, preps you for OAs, and autofills applications via a companion browser extension — all data stays on your device.</p>
+                            <p class="note">Listings enriched from Greenhouse, Lever, SmartRecruiters &amp; Ashby; every AI feature has an offline fallback. Beta, installers for Win/macOS/Linux.</p>
+                            <ul class="chips"><li>Tauri 2</li><li>Rust</li><li>React 19</li><li>TypeScript</li><li>SQLite</li><li>OpenAI</li></ul>
+                            <div class="links"><a href="https://github.com/Isaac3176/InternPilot/releases/latest" target="_blank" rel="noopener">Download ↓</a></div>
                         </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">RW</div>
-                    <div class="project-content">
-                        <h3>ReWear</h3>
-                       <p>
-ReWear is a sustainability-focused web app that helps people track their wardrobe and connect with others to swap clothes.
-The goal was simple: reduce waste while building community around fashion.
-</p>
-
-<p style="margin-top: 1rem; font-size: 0.95rem;">
-<strong>Highlight:</strong> Hackathon winner, recognized for impact and usability.
-</p>
-
-                        <div class="tech-stack">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">DynamoDB</span>
-                            <span class="tech-tag">AWS</span>
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">CSS</span>
+                    </li>
+                    <li class="card project">
+                        <div class="thumb" style="--h:20"><span>LI</span></div>
+                        <div class="card-body">
+                            <h4><a class="stretch" href="https://github.com/Isaac3176/LiftIQ" target="_blank" rel="noopener">LiftIQ <span class="arr">↗</span></a></h4>
+                            <p>Barbell motion analytics on a 9-DoF IMU + Raspberry Pi. A Python WebSocket backend streams 100–200 Hz sensor data to a React Native client at sub-100ms latency — no cloud, no cameras.</p>
+                            <p class="note">Calibration, orientation estimation, and filtering reach ~90% rep-detection accuracy on under $100 of hardware.</p>
+                            <ul class="chips"><li>Python</li><li>Raspberry Pi</li><li>IMU</li><li>React Native</li><li>WebSockets</li></ul>
                         </div>
-                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>Recognition:</strong> Hackathon Winner - Prize presented by Masari Tech</p>
-                        <div class="cta-buttons" style="margin-top: 1rem;">
-                            <a href="https://github.com/aoifeguanzon/Rewear" class="btn btn-primary" target="_blank">View GitHub -></a>
+                    </li>
+                    <li class="card project">
+                        <div class="thumb" style="--h:270"><span>DF</span></div>
+                        <div class="card-body">
+                            <h4><a class="stretch" href="https://github.com/robert-nguyenn/dorm-fix" target="_blank" rel="noopener">DormFix <span class="arr">↗</span></a></h4>
+                            <p>AI-powered campus maintenance triage, built for the Gemini 3 Global Hackathon (Google DeepMind × Devpost). Students describe issues in plain language; staff get urgency, summaries, and context to fix critical problems first.</p>
+                            <ul class="chips"><li>Full-Stack</li><li>Gemini</li><li>AI Triage</li></ul>
+                            <div class="links"><a href="https://youtube.com/shorts/vQTyi4QuUeg" target="_blank" rel="noopener">Watch demo ▶</a></div>
                         </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-image">HK</div>
-                    <div class="project-content">
-                        <h3>Heart of KY Kids</h3>
-                        <p>Responsive, accessible website for childcare services with dynamic role-based authentication. Increased parental engagement by 120% through intuitive UI/UX design.</p>
-                        <div class="tech-stack">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Next.js</span>
-                            <span class="tech-tag">TypeScript</span>
-                            <span class="tech-tag">Node.js</span>
+                    </li>
+                    <li class="card project">
+                        <div class="thumb" style="--h:95"><span>FP</span></div>
+                        <div class="card-body">
+                            <h4><a class="stretch" href="https://github.com/Isaac3176/isaac3176.github.io" target="_blank" rel="noopener">FitPlate <span class="arr">↗</span></a></h4>
+                            <p>Full-stack nutrition and meal-planning app that generates personalized plans around goals, dietary restrictions, and caloric needs — with cross-device sync.</p>
+                            <ul class="chips"><li>React</li><li>Node.js</li><li>DynamoDB</li><li>OpenAI</li></ul>
+                            <div class="links"><a href="https://isaac3176.github.io/" target="_blank" rel="noopener">Live site ↗</a></div>
                         </div>
-                        <p style="margin-top: 1rem; font-size: 0.95rem;"><strong>Performance:</strong> Reduced page load times by 40% through code-splitting and lazy loading optimization.</p>
-                        <div class="cta-buttons" style="margin-top: 1rem;">
-                            <a href="https://github.com/BhagatVedant/HOKK-redesign" class="btn btn-primary" target="_blank">View GitHub -></a>
+                    </li>
+                    <li class="card project">
+                        <div class="thumb" style="--h:330"><span>RW</span></div>
+                        <div class="card-body">
+                            <h4><a class="stretch" href="https://github.com/aoifeguanzon/Rewear" target="_blank" rel="noopener">ReWear <span class="arr">↗</span></a></h4>
+                            <p>Track your wardrobe and swap clothes with your community to cut fashion waste. <span class="badge">🏆 Hackathon winner — Masari Tech prize</span></p>
+                            <ul class="chips"><li>React</li><li>AWS</li><li>DynamoDB</li><li>SQL</li></ul>
                         </div>
-                    </div>
+                    </li>
+                    <li class="card project">
+                        <div class="thumb" style="--h:200"><span>HK</span></div>
+                        <div class="card-body">
+                            <h4><a class="stretch" href="https://github.com/BhagatVedant/HOKK-redesign" target="_blank" rel="noopener">Heart of KY Kids <span class="arr">↗</span></a></h4>
+                            <p>Accessible childcare-services site with role-based auth. Parental engagement up 120%; page loads 40% faster via code-splitting and lazy loading.</p>
+                            <ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Node.js</li></ul>
+                        </div>
+                    </li>
+                </ol>
+                <a class="arrow-link" href="https://github.com/Isaac3176" target="_blank" rel="noopener">Everything on GitHub <span>↗</span></a>
+            </section>
+
+            <section id="achievements" class="block" aria-label="Achievements">
+                <h3 class="block-title mono"><span>04</span> Achievements</h3>
+                <div class="gallery">
+                    <figure class="shot">
+                        <button class="shot-img" type="button" data-lightbox="images/icpc2.jpg"><img src="images/icpc.jpg" alt="ICPC regional team photo" loading="lazy"></button>
+                        <figcaption>
+                            <span class="mono">Nov 2024</span>
+                            <h4>ICPC Regional — 3rd Place</h4>
+                            <p>Algorithmic problem solving under a hard clock, with a team. Click for the certificate.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <button class="shot-img" type="button" data-lightbox="images/cmu.jpg"><img src="images/cmu.jpg" alt="Presenting at Carnegie Mellon University" loading="lazy"></button>
+                        <figcaption>
+                            <span class="mono">2025 · Carnegie Mellon</span>
+                            <h4>MLB Analytics Presentation</h4>
+                            <p>Presented baseball ML research on 5,000+ plate appearances to MLB analytics professionals.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <button class="shot-img" type="button" data-lightbox="images/screen.png"><img src="images/screen.png" alt="R Shiny analytics dashboard" loading="lazy"></button>
+                        <figcaption>
+                            <span class="mono">May — Oct 2025</span>
+                            <h4>Sports Analytics Platform</h4>
+                            <p>R + Shiny dashboards driving real-time coaching decisions; forecasting accuracy up 15%.</p>
+                        </figcaption>
+                    </figure>
                 </div>
-            </div>
-        </div>
-    </section>
+            </section>
 
-    <section class="experience" id="experience">
-        <div class="container">
-            <h2 class="section-title">Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-icon">🛡️</div>
-                    <div class="timeline-content">
-                        <h3>Software Developer Intern</h3>
-                        <span class="company">Avnet - Lexington, KY</span>
-                        <span class="date">May 2026 - Present</span>
-                        <ul>
-                            <li>Cut production failures on Hackster.io from roughly twice per week to near zero and average response time from 6.1s to 1.7s by mining 54M+ Cloudflare edge and Heroku requests to isolate bot-driven timeout patterns</li>
-                            <li>Built Python and SQL feature pipelines and trained a custom XGBoost classifier on request-rate, session-entropy, path-diversity, and ASN-reputation signals, replacing hand-tuned rules in production at 98% precision and recall</li>
-                            <li>Shipped a PostgreSQL- and Redis-backed security-analytics platform that surfaces failing endpoints and bot classifications and applies Cloudflare mitigations in place, cutting incident triage from 3-4 hours to minutes</li>
-                            <li>Replatforming a 5-year-old Rails 5 monolith to Next.js with a TypeScript/TSX frontend for a community of 2.3M+ members, retiring 35K lines of legacy code to date</li>
-                        </ul>
-                    </div>
+            <section id="skills" class="block" aria-label="Stack">
+                <h3 class="block-title mono"><span>05</span> Stack</h3>
+                <div class="stack">
+                    <div><h5 class="mono">Languages</h5><p>Python · TypeScript · JavaScript · Java · C · C# · Go · SQL · R · Bash</p></div>
+                    <div><h5 class="mono">Frameworks</h5><p>React · React Native · Next.js · Node · Express · FastAPI · Tauri · WebSockets · WebRTC</p></div>
+                    <div><h5 class="mono">Data &amp; ML</h5><p>PostgreSQL · Redis · MongoDB · pandas · NumPy · scikit-learn · XGBoost · R Shiny</p></div>
+                    <div><h5 class="mono">Infra</h5><p>Docker · Linux · Git · CI/CD · Cloudflare · Heroku · AWS · Jest</p></div>
                 </div>
+            </section>
 
-                <div class="timeline-item">
-                    <div class="timeline-icon">🧩</div>
-                    <div class="timeline-content">
-                        <h3>Software Engineering Intern</h3>
-                        <span class="company">PozzlePiece - Remote</span>
-                        <span class="date">Feb 2026 - May 2026</span>
-                        <ul>
-                            <li>Built full-stack features for an AI-powered relationship platform, wiring React and TypeScript interfaces to backend APIs and personalization data workflows</li>
-                            <li>Prototyped privacy-focused AR/VR and real-time interaction features as reusable components backed by maintainable services</li>
-                        </ul>
-                    </div>
+            <section id="contact" class="block contact" aria-label="Contact">
+                <h3 class="block-title mono"><span>06</span> Contact</h3>
+                <p class="big">Let's build something <span class="grad">that ships.</span></p>
+                <p>Hiring, collaborating, or just want to talk shop — my inbox is open.</p>
+                <div class="contact-row">
+                    <a class="btn" href="mailto:isaactesfalidet6@gmail.com">Say hello →</a>
+                    <button class="btn ghost" type="button" id="copyEmail">Copy email</button>
+                    <a class="btn ghost" href="tel:+12025783638">(202) 578-3638</a>
                 </div>
+            </section>
 
-                <div class="timeline-item">
-                    <div class="timeline-icon">💻</div>
-                    <div class="timeline-content">
-                        <h3>Software Engineering Intern</h3>
-                        <span class="company">Lillup - San Francisco, CA</span>
-                        <span class="date">Nov 2025 - Feb 2026</span>
-                        <ul>
-                            <li>Introduced a tethered, cloud-free desktop-mobile architecture for a privacy-first AI platform, reducing backend infrastructure cost by roughly 40%</li>
-                            <li>Implemented WebRTC peer-to-peer transport and client-side storage for secure data transfer with no persistent cloud storage</li>
-                            <li>Built the signaling and NAT-traversal path (STUN/ICE) that establishes desktop-mobile sessions across networks, with reconnect and state-recovery handling for dropped links</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-icon">⚾</div>
-                    <div class="timeline-content">
-                        <h3>Sports Analytics Intern</h3>
-                        <span class="company">Centre College Baseball - Danville, KY</span>
-                        <span class="date">May 2025 - Oct 2025</span>
-                        <ul>
-                            <li>Trained k-nearest neighbors and multinomial logistic regression models on 5,000+ plate appearances and 2,000+ swing outcomes to project batter matchups and likely swing outcomes</li>
-                            <li>Shipped R Shiny dashboards with wOBA/xwOBA analysis, strike-zone maps, and batter-opportunity views used for scouting and in-game decisions</li>
-                            <li>Coaching staff relied on the dashboards through the program's 2026 SAA championship season</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-icon">🔬</div>
-                    <div class="timeline-content">
-                        <h3>Computer Science Researcher</h3>
-                        <span class="company">Centre College</span>
-                        <span class="date">Feb 2025 - May 2025</span>
-                       <ul>
-                            <li>Led frontend development using React, Next.js, and TypeScript</li>
-                            <li>Focused on accessibility, performance, and clean UI design</li>
-                            <li>Improved load times and user engagement through thoughtful optimization</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-icon">🌾</div>
-                    <div class="timeline-content">
-                        <h3>Full-Stack Developer Intern</h3>
-                        <span class="company">Lersha (Agri-Tech) - Addis Ababa, Ethiopia</span>
-                        <span class="date">July 2023 - Sept 2023</span>
-                        <ul>
-                            <li>Analyzed nationwide farmer data using Python and R, driving 15% efficiency increase</li>
-                            <li>Designed responsive website with JavaScript, TypeScript, React, Node.js, and CSS</li>
-                            <li>Created comprehensive automated and manual tests using Jest and React Testing Library</li>
-                            <li>Collected farmer feedback nationwide to inform product improvements</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-icon">🎓</div>
-                    <div class="timeline-content">
-                        <h3>B.S. in Computer Science and Mathematics</h3>
-                        <span class="company">Centre College - Danville, KY</span>
-                        <span class="date">Expected May 2028 • GPA 3.5/4.0</span>
-                        <ul>
-                            <li>Coursework: Data Structures and Algorithms, Systems Programming, Database Systems, Artificial Intelligence, Web Development, Linear Algebra, Numerical Methods</li>
-                            <li>Founders Scholar</li>
-                            <li>ICPC Mid-Central USA Regional competitor</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="skills">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Languages</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Java</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">TypeScript</span>
-                        <span class="skill-tag">C</span>
-                        <span class="skill-tag">C#</span>
-                        <span class="skill-tag">Go</span>
-                        <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">R</span>
-                        <span class="skill-tag">Bash</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Frameworks & APIs</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">React</span>
-                        <span class="skill-tag">React Native</span>
-                        <span class="skill-tag">Next.js</span>
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">Express</span>
-                        <span class="skill-tag">FastAPI</span>
-                        <span class="skill-tag">Tauri</span>
-                        <span class="skill-tag">REST</span>
-                        <span class="skill-tag">WebSockets</span>
-                        <span class="skill-tag">WebRTC</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Data & Machine Learning</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">Redis</span>
-                        <span class="skill-tag">MongoDB</span>
-                        <span class="skill-tag">pandas</span>
-                        <span class="skill-tag">NumPy</span>
-                        <span class="skill-tag">scikit-learn</span>
-                        <span class="skill-tag">XGBoost</span>
-                        <span class="skill-tag">R Shiny</span>
-                        <span class="skill-tag">Matplotlib</span>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3>Infrastructure & Tools</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">Linux/Unix</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">CI/CD</span>
-                        <span class="skill-tag">Cloudflare</span>
-                        <span class="skill-tag">Heroku</span>
-                        <span class="skill-tag">AWS</span>
-                        <span class="skill-tag">Jest</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title">Let's Connect</h2>
-            <div class="contact-content">
-                <p>I'm always open to chatting about software, data, or new opportunities.
-Whether you're hiring, collaborating, or just want to say hi — feel free to reach out!</p>
-                <div class="contact-links">
-                    <a href="mailto:isaactesfalidet6@gmail.com" class="contact-link">
-                        📧 Email
-                    </a>
-                    <a href="https://www.linkedin.com/in/isaac-mulugeta/" target="_blank" class="contact-link">
-                        💼 LinkedIn
-                    </a>
-                    <a href="https://github.com/Isaac3176" target="_blank" class="contact-link">
-                        🐙 GitHub
-                    </a>
-                    <a href="tel:+12025783638" class="contact-link">
-                        📱 (202) 578-3638
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 Isaac Mulugeta. Designed to showcase innovation and impact.</p>
-    </footer>
-
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-        <button class="lightbox-close" aria-label="Close image">×</button>
-        <img id="lightbox-image" alt="Expanded view" />
+            <footer class="foot mono">
+                <p>Hand-coded in plain HTML, CSS &amp; JS. No frameworks, no trackers. <button type="button" id="duck" aria-label="Quack">🦆</button></p>
+                <p>© 2026 Isaac Mulugeta</p>
+            </footer>
+        </main>
     </div>
 
-    <script>
-        // Cool landing transition
-        let hasScrolled = false;
-        const landing = document.querySelector('.landing');
-        
-        if (landing) {
-            window.addEventListener('scroll', () => {
-                if (!hasScrolled && window.scrollY > 50) {
-                    hasScrolled = true;
-                    landing.classList.add('scrolled');
-                }
-            });
-        }
+    <!-- Command palette -->
+    <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+        <div class="palette-box">
+            <input id="paletteInput" class="mono" type="text" placeholder="Type a command or search…" autocomplete="off" spellcheck="false">
+            <ul id="paletteList" role="listbox"></ul>
+            <div class="palette-foot mono"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></div>
+        </div>
+    </div>
 
-        // Click on scroll indicator to trigger transition
-        const scrollIndicator = document.querySelector('.scroll-indicator');
-        if (scrollIndicator) {
-            scrollIndicator.addEventListener('click', () => {
-                window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
-            });
-        }
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" hidden>
+        <button class="lightbox-close" type="button" aria-label="Close image">×</button>
+        <img id="lightbox-image" alt="Expanded view">
+    </div>
 
-        // Section visibility animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
+    <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, observerOptions);
-
-            // Observe all sections except landing
-            document.querySelectorAll('section:not(.landing)').forEach(section => {
-                observer.observe(section);
-            });
-        } else {
-            document.querySelectorAll('section:not(.landing)').forEach(section => {
-                section.classList.add('visible');
-            });
-        }
-
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        if (navbar) {
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
-            });
-        }
-
-        // Lightbox for certificate
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImage = document.getElementById('lightbox-image');
-        const lightboxClose = document.querySelector('.lightbox-close');
-
-        const openLightbox = (imgEl) => {
-            const src = imgEl.getAttribute('data-lightbox') || imgEl.src;
-            lightboxImage.src = src;
-            lightbox.classList.add('open');
-            lightbox.setAttribute('aria-hidden', 'false');
-        };
-
-        document.addEventListener('click', (e) => {
-            const target = e.target.closest('.lightbox-trigger');
-            if (target) {
-                openLightbox(target);
-            }
-        });
-
-        const closeLightbox = () => {
-            lightbox.classList.remove('open');
-            lightbox.setAttribute('aria-hidden', 'true');
-            lightboxImage.src = '';
-        };
-
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) {
-                closeLightbox();
-            }
-        });
-
-        lightboxClose.addEventListener('click', closeLightbox);
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-                closeLightbox();
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
-
-
-
