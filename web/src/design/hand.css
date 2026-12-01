@@ -80,6 +80,8 @@
 .result-ev-unit { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--text-dim); }
 .result-body { color: var(--text-dim); max-width: 60ch; }
 .result-note { font-size: 13px; color: var(--text-dim); max-width: 60ch; }
+.privacy { font-size: 13px; color: var(--text-mute); max-width: 68ch; }
+.privacy-detail { display: block; margin-top: 4px; }
 .result-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
 
 /* ---------- explainer ---------- */

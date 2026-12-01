@@ -1,5 +1,9 @@
+import { useEffect, useRef } from "react";
 import type { Choice, Hand } from "../lib/hand";
+import { API_URL } from "../lib/api";
 import { money } from "../lib/format";
+import { handLogBody, sendHand } from "../lib/log";
+import { PrivacyNote } from "../components/PrivacyNote";
 import { navigate } from "../lib/router";
 import { Explainer } from "../components/Explainer";
 import { Felt } from "../components/Felt";
@@ -13,7 +17,17 @@ interface Props {
 }
 
 export function HandScreen({ hand, choice }: Props) {
-  const choose = (c: Choice) => navigate(`/h/${hand.hand_id}?a=${c}`);
+  // Decision time runs from when the Call/Fold buttons appear to the click.
+  // Replay links never log: only a click does.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    if (choice === null) shownAt.current = performance.now();
+  }, [choice, hand.hand_id]);
+
+  const choose = (c: Choice) => {
+    sendHand(API_URL, handLogBody(hand, c, performance.now() - shownAt.current));
+    navigate(`/h/${hand.hand_id}?a=${c}`);
+  };
 
   return (
     <main id="main" className="page">
@@ -39,6 +53,8 @@ export function HandScreen({ hand, choice }: Props) {
           ) : (
             <Result hand={hand} choice={choice} />
           )}
+
+          {API_URL ? <PrivacyNote /> : null}
 
           <Explainer hand={hand} />
         </div>
